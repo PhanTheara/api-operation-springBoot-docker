@@ -1,6 +1,6 @@
 spring:
   datasource:
-    url: jdbc:postgresql://178.128.233.162:5432/operationalization_db
+    url: jdbc:postgresql://localhost/operationalization_db
     username: postgres
     password: postgres
     driver-class-name: org.postgresql.Driver
