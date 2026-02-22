@@ -27,4 +27,5 @@ public interface EmployeeRepository extends JpaRepository<Employee_Model, Long> 
             @Param("departmentId") String departmentId,
             @Param("isActive")     Boolean isActive
     );
+
 }

@@ -6,6 +6,7 @@ import com.theara.OperationalizationApplication.model.Employee_Model;
 import java.util.List;
 
 public interface EmployeeService {
+
     Employee_Model create(employeesDTO req);
     List<Employee_Model> getAll();
     Employee_Model getById(Long id);

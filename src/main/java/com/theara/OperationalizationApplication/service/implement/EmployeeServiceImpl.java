@@ -11,8 +11,11 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
+@Transactional
 public class EmployeeServiceImpl implements EmployeeService {
+    public EmployeeServiceImpl(EmployeeRepository employeeRepository) {
+        this.employeeRepository = employeeRepository;
+    }
 
     private final EmployeeRepository employeeRepository;
 
