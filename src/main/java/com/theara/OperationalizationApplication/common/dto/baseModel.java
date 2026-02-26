@@ -1,4 +1,4 @@
-package com.theara.OperationalizationApplication.common.model;
+package com.theara.OperationalizationApplication.common.dto;
 
 public class baseModel {
     private String CreatedBy;

@@ -1,53 +1,70 @@
 package com.theara.OperationalizationApplication.service.implement;
-
-import com.theara.OperationalizationApplication.dto.employeesDTO;
+import com.theara.OperationalizationApplication.dto.EmployeeRequest;
+import com.theara.OperationalizationApplication.dto.EmployeeResponse;
 import com.theara.OperationalizationApplication.model.Employee_Model;
 import com.theara.OperationalizationApplication.repository.EmployeeRepository;
 import com.theara.OperationalizationApplication.service.EmployeeService;
-import lombok.RequiredArgsConstructor;
+import com.theara.OperationalizationApplication.service.handler.EmployeeHandlerService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.util.List;
 
+
+
+
+
+
+
+
+@Slf4j
 @Service
 @Transactional
 public class EmployeeServiceImpl implements EmployeeService {
+    private final EmployeeRepository employeeRepository;
+    private final EmployeeHandlerService employeeHandlerService;
+
     public EmployeeServiceImpl(EmployeeRepository employeeRepository) {
         this.employeeRepository = employeeRepository;
+        this.employeeHandlerService = new EmployeeHandlerService();
     }
 
-    private final EmployeeRepository employeeRepository;
 
-    // ── CREATE
     @Override
     @Transactional
-    public Employee_Model create(employeesDTO req) {
+    public Employee_Model create(EmployeeRequest req) {
+        log.info("EmployeeServiceImpl create : {}",req);
         return employeeRepository.save(mapToModel(new Employee_Model(), req));
     }
 
-    // ── GET ALL
-    @Override
-    public List<Employee_Model> getAll() {
-        return employeeRepository.findAll();
-    }
+//    @Override
+//    public List<Employee_Model> getAll() {
+//        log.info("Getting all employees: {}", employeeRepository.findAll());
+//        return employeeRepository.findAll();
+//    }
 
-    // ── GET BY ID
+    @Override
+    public List<EmployeeResponse> getAll() {
+
+        List<Employee_Model> employees = employeeRepository.findAll();
+
+        return employees.stream()
+                .map(employeeHandlerService::convertEmployeeResponse)
+                .toList();
+    }
     @Override
     public Employee_Model getById(Long id) {
         return employeeRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Employee not found: " + id));
     }
 
-    // ── UPDATE
     @Override
     @Transactional
-    public Employee_Model update(Long id, employeesDTO req) {
+    public Employee_Model update(Long id, EmployeeRequest req) {
         Employee_Model existing = getById(id);
         return employeeRepository.save(mapToModel(existing, req));
     }
 
-    // ── DELETE
     @Override
     @Transactional
     public void delete(Long id) {
@@ -60,12 +77,11 @@ public class EmployeeServiceImpl implements EmployeeService {
         return employeeRepository.searchEmployees(keyword, departmentId, isActive);
     }
 
-    // ── MAPPER (reused by create & update)
-    private Employee_Model mapToModel(Employee_Model employee, employeesDTO req) {
+
+    private Employee_Model mapToModel(Employee_Model employee, EmployeeRequest req) {
         employee.setFirstName(req.getFirstName());
         employee.setLastName(req.getLastName());
         employee.setNationality(req.getNationality());
-
         employee.setDepartmentId(req.getDepartmentId());
         employee.setUsername(req.getUsername());
         employee.setSalaryType(req.getSalaryType());

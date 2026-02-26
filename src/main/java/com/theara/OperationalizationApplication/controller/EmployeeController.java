@@ -1,18 +1,19 @@
 package com.theara.OperationalizationApplication.controller;
 
-import com.theara.OperationalizationApplication.dto.employeesDTO;
+import com.theara.OperationalizationApplication.dto.EmployeeRequest;
+import com.theara.OperationalizationApplication.dto.EmployeeResponse;
 import com.theara.OperationalizationApplication.exception.ApiResponse;
 import com.theara.OperationalizationApplication.model.Employee_Model;
 import com.theara.OperationalizationApplication.service.EmployeeService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import lombok.AllArgsConstructor;
-import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
+@Slf4j
 @RestController
 @RequestMapping("/api/v1/employees")
 @CrossOrigin(origins = "*")
@@ -27,16 +28,32 @@ public class EmployeeController {
 
     @PostMapping
     @Operation(summary = "Create Employee")
-    public ResponseEntity<ApiResponse<Employee_Model>> create(@RequestBody employeesDTO request) {
-        return ResponseEntity
-                .status(HttpStatus.CREATED)
-                .body(ApiResponse.created(employeeService.create(request)));
+    public ResponseEntity<ApiResponse<Employee_Model>> create(@RequestBody EmployeeRequest request) {
+        try {
+            log.info("Create Employee");
+            return ResponseEntity
+                    .status(HttpStatus.CREATED)
+                    .body(ApiResponse.created(employeeService.create(request)));
+        }catch (Exception ex){
+            log.error("Create Employee", ex);
+            return  ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+
     }
 
+//    @GetMapping
+//    @Operation(summary = "Get All Employees")
+//    public ResponseEntity<ApiResponse<List<Employee_Model>>> getAll() {
+//        try {
+//            return ResponseEntity.ok(ApiResponse.success(employeeService.getAll()));
+//        }catch (Exception ex){
+//            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+//        }
+//    }
+
     @GetMapping
-    @Operation(summary = "Get All Employees")
-    public ResponseEntity<ApiResponse<List<Employee_Model>>> getAll() {
-        return ResponseEntity.ok(ApiResponse.success(employeeService.getAll()));
+    public List<EmployeeResponse> getAll() {
+        return employeeService.getAll();
     }
 
     @GetMapping("/{id}")
@@ -47,7 +64,7 @@ public class EmployeeController {
 
     @PutMapping("/{id}")
     @Operation(summary = "Update Employee")
-    public ResponseEntity<ApiResponse<Employee_Model>> update(@PathVariable Long id, @RequestBody employeesDTO request) {
+    public ResponseEntity<ApiResponse<Employee_Model>> update(@PathVariable Long id, @RequestBody EmployeeRequest request) {
         return ResponseEntity.ok(ApiResponse.success(employeeService.update(id, request)));
     }
 

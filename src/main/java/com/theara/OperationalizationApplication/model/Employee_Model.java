@@ -1,11 +1,11 @@
 package com.theara.OperationalizationApplication.model;
 
-import com.theara.OperationalizationApplication.common.model.baseModel;
+import com.theara.OperationalizationApplication.common.dto.baseModel;
 import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
-@Table(name = "employees")
+@Table(name = "employee")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -16,14 +16,13 @@ public class Employee_Model extends baseModel {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
     private String firstName;
     private String lastName;
     private String nationality;
-    private String gender;       // ✅ changed from int to String
-    private String grade;        // ✅ changed from int to String
-    private String level;        // ✅ changed from int to String
-    private String position;     // ✅ changed from int to String
+    private String gender;
+    private String grade;
+    private String level;
+    private String position;
     private String departmentId;
     private String username;
     private String salaryType;
@@ -39,9 +38,9 @@ public class Employee_Model extends baseModel {
     private String email;
     private String bankName;
     private String bankAccountNumber;
-    private boolean active;       // ✅ removed "is" prefix
-    private boolean permanent;    // ✅ removed "is" prefix
-    private boolean probation;    // ✅ removed "is" prefix
+    private boolean active;
+    private boolean permanent;
+    private boolean probation;
     private boolean hasSystemAccess;
     private boolean hasBenefits;
     private String education;
