@@ -1,8 +1,8 @@
 spring:
   datasource:
-    url: jdbc:postgresql://178.128.219.162:5432/operationalization_db
-    username: postgres
-    password: 123456
+    url: jdbc:postgresql://httt/operationalization_db
+    username: ff
+    password: pwd
     driver-class-name: org.postgresql.Driver
 
   jpa:
